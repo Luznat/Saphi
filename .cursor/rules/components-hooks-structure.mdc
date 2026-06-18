@@ -1,0 +1,73 @@
+---
+description: Global components and hooks structure in src/components and src/hooks
+globs: src/components/**/*,src/hooks/**/*
+alwaysApply: false
+---
+
+# Global Components
+
+Reusable UI components live in `src/components/`. Each component has its own folder, named in lowercase (e.g. `button`, `avatar`, `text-input`).
+
+## Required files
+
+```
+src/components/{component-name}/
+  index.tsx   # Component
+  style.ts    # StyleSheet (when the component has styles)
+```
+
+## Conventions
+
+- Put component logic and JSX in `index.tsx`.
+- Move every `StyleSheet.create` to `style.ts` and export as `styles`.
+- Export the component from `index.tsx` with PascalCase (e.g. `Button`, `Avatar`).
+- Re-export public components from `src/components/index.ts`.
+
+## Example
+
+```tsx
+// src/components/button/index.tsx
+import { Pressable, Text } from 'react-native';
+import { styles } from './style';
+
+type ButtonProps = {
+  label: string;
+  onPress: () => void;
+};
+
+export function Button({ label, onPress }: ButtonProps) {
+  return (
+    <Pressable style={styles.container} onPress={onPress}>
+      <Text style={styles.label}>{label}</Text>
+    </Pressable>
+  );
+}
+```
+
+# Global Hooks
+
+Reusable hooks live in `src/hooks/`, one hook per file.
+
+## Conventions
+
+- File name starts with `use` in camelCase (e.g. `useAuth.ts`, `useDebounce.ts`).
+- Export the hook as a named export matching the file name (e.g. `useAuth`).
+- Re-export public hooks from `src/hooks/index.ts`.
+
+## Example
+
+```tsx
+// src/hooks/useDebounce.ts
+import { useEffect, useState } from 'react';
+
+export function useDebounce<T>(value: T, delay = 300) {
+  const [debouncedValue, setDebouncedValue] = useState(value);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setDebouncedValue(value), delay);
+    return () => clearTimeout(timer);
+  }, [value, delay]);
+
+  return debouncedValue;
+}
+```

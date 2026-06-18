@@ -1,0 +1,47 @@
+---
+description: Screen folder structure and StyleSheet separation in src/screens
+globs: src/screens/**/*
+alwaysApply: false
+---
+
+# Screen Structure
+
+Each screen lives in its own folder under `src/screens/`, named in lowercase (e.g. `home`, `profile`, `login`).
+
+## Required files
+
+```
+src/screens/{screen-name}/
+  index.tsx   # Screen component
+  style.ts    # StyleSheet (when the screen has styles)
+```
+
+## Conventions
+
+- Put all screen logic and JSX in `index.tsx`.
+- Move every `StyleSheet.create` to `style.ts` and export as `styles`.
+- Import styles in `index.tsx`: `import { styles } from './style';`
+- Export the screen component from `index.tsx` (named export matching PascalCase, e.g. `HomeScreen`).
+- Import screens from the folder path: `import { HomeScreen } from './src/screens/home';`
+
+## Example
+
+```tsx
+// src/screens/home/index.tsx
+import { Text, View } from 'react-native';
+import { styles } from './style';
+
+export function HomeScreen() {
+  return <View style={styles.container}>...</View>;
+}
+```
+
+```tsx
+// src/screens/home/style.ts
+import { StyleSheet } from 'react-native';
+import { colors } from '../../theme/colors';
+
+export const styles = StyleSheet.create({
+  container: { flex: 1 },
+});
+```
